@@ -1,86 +1,68 @@
 import React from 'react';
-import { View, Text, ImageBackground, ScrollView, TouchableOpacity } from 'react-native';
-import { useRoute, useNavigation } from '@react-navigation/native';
-import styles from './home.styles';
+import { View, Text, ScrollView, SafeAreaView, StatusBar } from 'react-native';
+import { styles } from './home.styles';
 
-export default function Home() {
-  const route = useRoute();
-  const navigation = useNavigation();
-  const { username } = route.params || { username: 'Gamer' };
+const reviewsData = [
+  {
+    id: '1',
+    user: 'Felipe',
+    game: 'Sekiro Shadows Die Twice',
+    review: 'Sekiro é um jogo muito divertido e desafiador. O combate é rápido e satisfatório, e os chefes são incríveis. Pode ser difícil no começo, mas vale a pena aprender e evoluir.',
+    rating: 5,
+  },
+  {
+    id: '2',
+    user: 'Mateus',
+    game: 'Uncharted 4',
+    review: 'Uncharted 4 é um jogo bonito, mas achei a história um pouco cansativa e o ritmo lento em várias partes. A jogabilidade também não traz tantas novidades.',
+    rating: 3,
+  },
+  {
+    id: '3',
+    user: 'Ricardo',
+    game: 'The Last of Us II',
+    review: 'The Last of Us Part II é um jogo muito emocionante, com uma história marcante e gráficos incríveis. Os personagens são bem desenvolvidos e a jogabilidade é muito boa.',
+    rating: 4,
+  },
+];
+
+export default function HomeScreen() {
+  const renderStars = (rating) => {
+    const stars = [];
+    for (let i = 1; i <= 5; i++) {
+      stars.push(
+        <Text key={i} style={styles.star}>
+          {i <= rating ? '★' : '☆'}
+        </Text>
+      );
+    }
+    return <View style={styles.starsContainer}>{stars}</View>;
+  };
 
   return (
-    <ImageBackground 
-      source={require('../../assets/fundoEntrada.png')} 
-      style={styles.background}
-      resizeMode="cover"
-    >
-      <ScrollView contentContainerStyle={styles.container} showsVerticalScrollIndicator={false}>
-        
-        {/* Cabeçalho */}
-        <View style={styles.header}>
-          <Text style={styles.welcomeText}>Bem-vindo,</Text>
-          <Text style={styles.userNameText}>{username} 🎮</Text>
-        </View>
+    <SafeAreaView style={styles.container}>
+      <StatusBar barStyle="light-content" backgroundColor="#0c0e12" />
+      <Text style={styles.headerTitle}>Avaliações Recentes</Text>
 
-        {/* Card: O que é o FindPlay */}
-        <View style={styles.card}>
-          <Text style={styles.cardBadge}>COMUNIDADE</Text>
-          <Text style={styles.cardTitle}>O Hub Definitivo do Gamer</Text>
-          <Text style={styles.cardDescription}>
-            No FindPlay você encontra opiniões sinceras de outros jogadores, compartilha suas notas e descobre se aquele jogo realmente vale o seu tempo.
-          </Text>
-        </View>
+      <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+        {reviewsData.map((item) => (
+          <View key={item.id} style={styles.reviewCard}>
+            <View style={styles.userInfo}>
+              <View style={styles.avatarContainer}>
+                <Text style={styles.avatarIcon}>👤</Text>
+              </View>
+              <View style={styles.userTextContainer}>
+                <Text style={styles.userName}>{item.user}</Text>
+                <Text style={styles.gameTitle}>{item.game}</Text>
+              </View>
+            </View>
 
-        {/* Card: Opiniões em Destaque */}
-        <Text style={styles.sectionTitle}>Opiniões Recentes</Text>
+            <Text style={styles.reviewText}>{item.review}</Text>
 
-        <View style={styles.cardGame}>
-          <View style={styles.gameHeader}>
-            <Text style={styles.gameTitle}>God of War Ragnarök</Text>
-            <Text style={styles.rating}>★ 4.9/5</Text>
+            {renderStars(item.rating)}
           </View>
-          <Text style={styles.author}>por @KratosFan99</Text>
-          <Text style={styles.reviewText}>
-            "História incrível e gráficos impecáveis! A jogabilidade evoluiu muito desde o anterior."
-          </Text>
-        </View>
-
-        <View style={styles.cardGame}>
-          <View style={styles.gameHeader}>
-            <Text style={styles.gameTitle}>Elden Ring</Text>
-            <Text style={styles.rating}>★ 5.0/5</Text>
-          </View>
-          <Text style={styles.author}>por @Tarnished_One</Text>
-          <Text style={styles.reviewText}>
-            "Desafiador e viciante. Um dos melhores mundos abertos já criados na história dos games."
-          </Text>
-        </View>
-
-        <View style={styles.cardGame}>
-          <View style={styles.gameHeader}>
-            <Text style={styles.gameTitle}>GTA VI</Text>
-            <Text style={styles.rating}>🔥 Em breve</Text>
-          </View>
-          <Text style={styles.author}>por @FindPlayNews</Text>
-          <Text style={styles.reviewText}>
-            "A comunidade está em peso aguardando as primeiras avaliações assim que for lançado!"
-          </Text>
-        </View>
-
-        {/* Botão de Nova Avaliação */}
-        <TouchableOpacity style={styles.actionButton}>
-          <Text style={styles.actionButtonText}>+ Deixar uma Opinião</Text>
-        </TouchableOpacity>
-
-        {/* Botão de Sair */}
-        <TouchableOpacity 
-          style={styles.logoutButton}
-          onPress={() => navigation.navigate('Login')}
-        >
-          <Text style={styles.logoutText}>Sair da conta</Text>
-        </TouchableOpacity>
-
+        ))}
       </ScrollView>
-    </ImageBackground>
+    </SafeAreaView>
   );
 }

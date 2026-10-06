@@ -1,124 +1,73 @@
 import { StyleSheet } from 'react-native';
 
-export default StyleSheet.create({
-  background: {
-    flex: 1,
-    width: '100%',
-    height: '100%',
-  },
+export const styles = StyleSheet.create({
   container: {
-    padding: 24,
-    paddingTop: 60,
+    flex: 1,
+    backgroundColor: '#0c0e12',
+    paddingHorizontal: 16,
+    paddingTop: 40,
+  },
+  headerTitle: {
+    fontSize: 26,
+    fontWeight: 'bold',
+    color: '#ffffff',
+    marginBottom: 20,
+    marginTop: 10,
+  },
+  scrollContent: {
     paddingBottom: 40,
   },
-  header: {
-    marginBottom: 25,
-  },
-  welcomeText: {
-    color: '#A0C4FF',
-    fontSize: 20,
-    fontWeight: '400',
-    letterSpacing: 1,
-  },
-  userNameText: {
-    color: '#FFFFFF',
-    fontSize: 34,
-    fontWeight: 'bold',
-    textShadowColor: 'rgba(0, 183, 255, 0.6)',
-    textShadowOffset: { width: 0, height: 2 },
-    textShadowRadius: 10,
-  },
-  card: {
-    backgroundColor: 'rgba(15, 23, 42, 0.75)',
-    borderRadius: 18,
-    padding: 20,
-    borderWidth: 1,
-    borderColor: 'rgba(56, 189, 248, 0.3)',
-    marginBottom: 25,
-  },
-  cardBadge: {
-    color: '#38BDF8',
-    fontSize: 12,
-    fontWeight: 'bold',
-    letterSpacing: 1.5,
-    marginBottom: 8,
-  },
-  cardTitle: {
-    color: '#FFFFFF',
-    fontSize: 20,
-    fontWeight: 'bold',
-    marginBottom: 8,
-  },
-  cardDescription: {
-    color: '#CBD5E1',
-    fontSize: 14,
-    lineHeight: 20,
-  },
-  sectionTitle: {
-    color: '#FFFFFF',
-    fontSize: 20,
-    fontWeight: 'bold',
-    marginBottom: 15,
-  },
-  cardGame: {
-    backgroundColor: 'rgba(10, 18, 32, 0.65)',
-    borderRadius: 14,
+  reviewCard: {
+    backgroundColor: '#161920',
+    borderRadius: 20,
     padding: 16,
+    marginBottom: 16,
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.1)',
-    marginBottom: 15,
+    borderColor: '#2a2f3d',
   },
-  gameHeader: {
+  userInfo: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 4,
+    marginBottom: 12,
+  },
+  avatarContainer: {
+    width: 45,
+    height: 45,
+    borderRadius: 23,
+    backgroundColor: '#ffffff',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: 12,
+  },
+  avatarIcon: {
+    fontSize: 22,
+  },
+  userTextContainer: {
+    flex: 1,
+  },
+  userName: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#ffffff',
   },
   gameTitle: {
-    color: '#FFFFFF',
-    fontSize: 16,
-    fontWeight: 'bold',
-  },
-  rating: {
-    color: '#FACC15',
-    fontWeight: 'bold',
     fontSize: 14,
-  },
-  author: {
-    color: '#64748B',
-    fontSize: 12,
-    marginBottom: 8,
+    fontWeight: '600',
+    color: '#ffffff',
+    marginTop: 2,
   },
   reviewText: {
-    color: '#E2E8F0',
-    fontSize: 14,
-    fontStyle: 'italic',
+    fontSize: 13,
+    color: '#d1d5db',
+    lineHeight: 18,
+    marginBottom: 12,
   },
-  actionButton: {
-    backgroundColor: '#0284C7',
-    paddingVertical: 15,
-    borderRadius: 14,
-    alignItems: 'center',
-    marginTop: 10,
-    marginBottom: 15,
-    shadowColor: '#0284C7',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.5,
-    shadowRadius: 10,
-    elevation: 5,
+  starsContainer: {
+    flexDirection: 'row',
   },
-  actionButtonText: {
-    color: '#FFFFFF',
-    fontSize: 16,
-    fontWeight: 'bold',
-  },
-  logoutButton: {
-    alignItems: 'center',
-    padding: 10,
-  },
-  logoutText: {
-    color: '#94A3B8',
-    fontSize: 14,
-    textDecorationLine: 'underline',
+  star: {
+    fontSize: 20,
+    color: '#f59e0b',
+    marginRight: 4,
   },
 });

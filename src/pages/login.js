@@ -1,54 +1,53 @@
 import React, { useState } from 'react';
-import { View, Text, TextInput, TouchableOpacity } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
-import styles from './login.styles';
+import { View, Text, TextInput, TouchableOpacity, SafeAreaView, StatusBar } from 'react-native';
+import { styles } from './login.styles';
 
-export default function Login() {
-  const navigation = useNavigation();
-  const [userName, setUserName] = useState('');
+export default function LoginScreen({ navigation }) {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
 
   const handleLogin = () => {
-    // Redireciona para a tela Home passando o nome informado (ou 'Gamer' como padrão)
-    navigation.navigate('Home', { username: userName || 'Gamer' });
+    navigation.navigate('MainTabs');
   };
 
   return (
-    <View style={styles.container}>
-      <View style={styles.iconContainer}>
-        <Text style={styles.iconText}>👤</Text>
-      </View>
-      <Text style={styles.title}>Usuário</Text>
+    <SafeAreaView style={styles.container}>
+      <StatusBar barStyle="light-content" backgroundColor="#0c0e12" />
+      <Text style={styles.title}>FINDPLAY</Text>
+      <Text style={styles.subtitle}>Sua jornada gamer começa aqui</Text>
 
-      <TextInput 
-        style={styles.input} 
-        placeholder="User:" 
-        placeholderTextColor="#A0A0A0"
-        value={userName}
-        onChangeText={setUserName}
-      />
-      <TextInput 
-        style={styles.input} 
-        placeholder="Senha:" 
-        placeholderTextColor="#A0A0A0"
-        secureTextEntry={true} 
+      <TextInput
+        style={styles.input}
+        placeholder="E-mail"
+        placeholderTextColor="#6b7280"
+        value={email}
+        onChangeText={setEmail}
+        keyboardType="email-address"
+        autoCapitalize="none"
       />
 
-      <TouchableOpacity style={styles.checkboxContainer}>
-        <View style={styles.checkbox} />
-        <Text style={styles.checkboxText}>Salve nesse dispositivo</Text>
+      <TextInput
+        style={styles.input}
+        placeholder="Senha"
+        placeholderTextColor="#6b7280"
+        value={password}
+        onChangeText={setPassword}
+        secureTextEntry
+      />
+
+      <TouchableOpacity onPress={() => navigation.navigate('ResetPassword')}>
+        <Text style={styles.forgotText}>Esqueceu a senha?</Text>
       </TouchableOpacity>
 
       <TouchableOpacity style={styles.button} onPress={handleLogin}>
-        <Text style={styles.buttonText}>Entrar</Text>
+        <Text style={styles.buttonText}>ENTRAR</Text>
       </TouchableOpacity>
 
-      <TouchableOpacity onPress={() => navigation.navigate('ResetPassword')}>
-        <Text style={styles.linkText}>Esqueceu a senha?</Text>
+      <TouchableOpacity onPress={() => navigation.navigate('Register')}>
+        <Text style={styles.footerText}>
+          Não tem uma conta? <Text style={styles.linkText}>Cadastre-se</Text>
+        </Text>
       </TouchableOpacity>
-
-      <TouchableOpacity onPress={() => navigation.navigate('Register')} style={{marginTop: 20}}>
-        <Text style={styles.linkText}>Não tem conta? Cadastre-se</Text>
-      </TouchableOpacity>
-    </View>
+    </SafeAreaView>
   );
 }

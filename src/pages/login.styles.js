@@ -1,83 +1,62 @@
 import { StyleSheet } from 'react-native';
 
-export default StyleSheet.create({
+export const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#1C1C1C',
-    alignItems: 'center',
+    backgroundColor: '#0c0e12',
     justifyContent: 'center',
-    padding: 30,
-  },
-  iconContainer: {
-    width: 80,
-    height: 80,
-    backgroundColor: '#D9D9D9',
-    borderRadius: 40,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 20,
-  },
-  iconText: {
-    fontSize: 40,
+    paddingHorizontal: 24,
   },
   title: {
     fontSize: 32,
-    color: '#FFFFFF',
     fontWeight: 'bold',
-    marginBottom: 40,
+    color: '#ffffff',
+    textAlign: 'center',
+    marginBottom: 8,
+  },
+  subtitle: {
+    fontSize: 14,
+    color: '#9ca3af',
+    textAlign: 'center',
+    marginBottom: 32,
   },
   input: {
-    width: '100%',
-    backgroundColor: '#2C3539',
-    borderRadius: 10,
-    padding: 15,
-    marginBottom: 15,
-    color: '#FFFFFF',
+    backgroundColor: '#161920',
+    color: '#ffffff',
+    borderRadius: 12,
+    paddingHorizontal: 16,
+    paddingVertical: 14,
+    fontSize: 15,
+    marginBottom: 16,
+    borderWidth: 1,
+    borderColor: '#252932',
   },
-  checkboxContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    width: '100%',
-    marginBottom: 40,
-  },
-  checkbox: {
-    width: 20,
-    height: 20,
-    backgroundColor: '#2C3539',
-    marginRight: 10,
-    borderRadius: 3,
-  },
-  checkboxText: {
-    color: '#FFFFFF',
+  forgotText: {
+    color: '#a3e635',
+    textAlign: 'right',
+    fontSize: 13,
+    marginBottom: 24,
+    fontWeight: '600',
   },
   button: {
-    backgroundColor: '#4A5D62',
-    paddingVertical: 15,
-    paddingHorizontal: 80,
-    borderRadius: 15,
+    backgroundColor: '#a3e635',
+    paddingVertical: 16,
+    borderRadius: 12,
+    alignItems: 'center',
     marginBottom: 20,
   },
   buttonText: {
-    color: '#FFFFFF',
-    fontSize: 18,
+    color: '#0c0e12',
     fontWeight: 'bold',
+    fontSize: 16,
+  },
+  footerText: {
+    color: '#9ca3af',
+    textAlign: 'center',
+    fontSize: 14,
   },
   linkText: {
-    color: '#FFFFFF',
-    fontSize: 14,
-    textDecorationLine: 'underline',
-  },
-
-  closeButton: {
-    position: 'absolute',
-    top: 50, // Ajuste dependendo da barra de status do celular
-    right: 25,
-    padding: 10,
-    zIndex: 10, // Garante que o botão seja clicável acima de outros elementos
-  },
-  closeButtonText: {
-    color: '#FFFFFF',
-    fontSize: 22,
+    color: '#a3e635',
     fontWeight: 'bold',
   },
 });
